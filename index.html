@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Меню наших кофеен во Владикавказе</title>
+<style>
+:root{--bg:#f3f1ea;--ink:#17261f;--main:#14382a;--accent:#e8bd62;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:var(--main);color:#fff;padding:36px 16px;text-align:center}
+h1,h2{font-family:Georgia,serif;margin:0 0 12px;line-height:1.2}
+nav{position:sticky;top:0;background:var(--main);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-top:1px solid #ffffff33}
+nav a{flex:none;background:var(--accent);color:var(--ink);padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:600}
+main{max-width:640px;margin:auto;padding:0 14px 32px}
+section{padding-top:28px}
+.i{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.i b{display:block}
+.i small{display:block;color:#5d6b63}
+.p{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+a{color:var(--main)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:15px}
+th{background:var(--main);color:#fff}
+th,td{padding:8px 6px;border-bottom:1px solid #d9ded9;text-align:center;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:10px}
+td+td{white-space:nowrap}
+td small{display:block;color:#5d6b63;font-size:13px}
+</style>
+</head>
+<body>
+<header><svg width="120" height="140" viewBox="0 0 120 140" role="img" aria-label="Бумажный стаканчик кофе на вынос"><path d="M46 4q-10 10 0 22M70 4q-10 10 0 22" stroke="#e8bd62" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="22" y="32" width="76" height="14" rx="6" fill="#e8bd62"/><path d="M27 46h66l-9 88H36z" fill="#fff"/><path d="M30 72h60l-4 36H34z" fill="#b07a46"/><path d="M60 100c-20-12-8-27 0-16 8-11 20 4 0 16z" fill="#fff"/></svg><h1>Наши кофейни</h1>Кофе с собой во Владикавказе</header>
+<nav><a href="#places">Адреса</a><a href="#winter">Зимнее</a><a href="#coffee">Кофе</a><a href="#cold">Холодные</a><a href="#tea">Чай</a><a href="#extra">Добавки</a></nav>
+<main>
+<section id="places"><h2>Где нас найти</h2>
+<div class="i"><b>Контактный телефон</b><a href="tel:+79618246886">+7 (961) 824-68-86</a></div>
+<div class="i"><b>Доза Кофе</b>Весенняя улица, 52<small>Ежедневный график: 9:00–21:00</small><a href="https://2gis.ru/vladikavkaz/geo/70000001090003995?inv_by=1df20d3137244d66a7f028e2da2b9f34&amp;inv_ts=1798714473">Открыть в 2ГИС</a></div>
+<div class="i"><b>Мужицкий Дождь</b>Улица Тельмана, 66а<small>Ежедневный график: 8:00–23:00</small><a href="https://2gis.ru/vladikavkaz/geo/70000001077127601?inv_by=1df20d3137244d66a7f028e2da2b9f34&amp;inv_ts=1798714876">Открыть в 2ГИС</a></div>
+<div class="i"><b>Кофе 100%</b>Карцинское шоссе, 18<small>Ежедневный график: 8:30–21:00</small></div>
+</section>
+<section id="winter"><h2>Зимнее меню</h2></section>
+<section id="coffee"><h2>Кофе</h2></section>
+<section id="cold"><h2>Холодные напитки</h2></section>
+<section id="tea"><h2>Чай</h2></section>
+<section id="extra"><h2>Добавки</h2></section>
+</main>
+<script>
+// Строка: Название | цены для объёмов по порядку | состав (необязательно)
+const S="250,350,450", C="400,500";
+function add(id,vol,text){
+  const sec=document.getElementById(id), extra=id==="extra";
+  const cols=extra?["Цена"]:id==="cold"?["400","500"]:["250","350","450"];
+  let t=sec.querySelector("tbody");
+  if(!t){
+    sec.insertAdjacentHTML("beforeend",`<table><thead><tr><th>${extra?"Добавка":"Напиток"}</th>${cols.map(c=>`<th>${extra?c:c+" мл"}</th>`).join("")}</tr></thead><tbody></tbody></table>`);
+    t=sec.querySelector("tbody");
+  }
+  const v=vol?vol.split(","):[];
+  for(const line of text.trim().split("\n")){
+    let [name,prices,info]=line.split("|");
+    const cells=cols.map(()=>[]);
+    if(extra){
+      const p=prices.split("/");
+      cells[0].push(p.join(" / "));
+      if(p.length>1) info="250 / 350 / 450 мл";
+    } else prices.split("/").forEach((x,i)=>cells[cols.indexOf(v[i])].push(x));
+    t.insertAdjacentHTML("beforeend",`<tr><td><b>${name}</b>${info?`<small>${info}</small>`:""}</td>${cells.map(c=>`<td>${c.length?c.join(" / ")+" ₽":"—"}</td>`).join("")}</tr>`);
+  }
+}
+add("winter","250,350",`Мокка брауни с мятной пенкой|200/220|Сироп брауни, топпинг шоколад, мятный топпинг, молоко, эспрессо`);
+add("winter","350",`Халвичный раф|330|Арахисовая паста, топпинг халва, сироп солёная карамель, молоко, сливки, эспрессо
+Латте кантри|230|Эспрессо, мёд, сироп ваниль, злаки, молоко
+Печёное яблоко|230|Сироп яблоко, молоко, эспрессо, корица, топпинг карамель, посыпка взрывная карамель
+Раф кленовый банан|300|Эспрессо, сироп банан, сироп клён, молоко и сливки`);
+add("winter",S,`Чай слива-базилик|150/160/170|Топпинг слива, сироп личи, дольки апельсина, чай таёжный, базилик
+Сырный раф|300/330/350|Эспрессо, молоко, сливки, сырный топпинг, сироп попкорн`);
+add("winter","350",`Глинтвейн|250|Гранатовый сок, дольки апельсина, гвоздика, корица`);
+add("coffee",S,`Капучино|180/230/250
+Латте|180/230/250
+Мокачино|210/250/270
+Американо|150/160
+Эспрессо|140/150
+Флэт уайт|230/270
+Кофе «Разбей и выпей»|210/250/280
+Сердце дракона|220/240/260
+Раф|190/230/260
+Раф (облепиха, малина, клубника)|250/280/300
+Раф фисташка-малина|280/310/320
+Раф взрывная карамель|250/280/300
+Райское наслаждение|260/280/300
+Орео|260/280/300
+Венский|230/250/270
+Горячий шоколад|250/270/290
+Какао|200/220/240
+Какао (малина, клубника, облепиха)|230/240/270`);
+add("cold",C,`Лимонад|220/230
+Мохито|250/270`);
+add("cold","500",`Доза Асарумы|270`);
+add("cold",C,`Айс капучино|250/270
+Латте|250/270
+Айс раф|270/290
+Бамбл (апельсин, вишня)|230/250
+Айс матча|230/250`);
+add("tea",S,["Горные травы","Чёрный","Малина","Облепиха","Имбирь","Лимон","Фейхоа","Калина","Апельсин","Наглый фрукт","Зелёный «Зелёный жасмин»"].map(n=>n+"|150/160/180").join("\n"));
+add("tea",S,`Зелёный грецкий орех|180/210/230
+Таёжный|150/160/180
+Чёрный (бергамот, чабрец)|150/160/180
+Мечты падишаха|150/160/180
+Анчар|180/210/230
+Матча|210/220/230`);
+add("tea","250,250",`Фирменный (фейхоа, облепиха)|200/210`);
+add("tea","250,450",`Нежный персик|220/270
+Пряный тирамису|220/270
+Вишня каламанси|220/270`);
+add("extra","",`Сироп|50
+Топпинг|60
+Маршмеллоу|50
+Мёд|50
+Варенье|70
+Лимон|30
+Мята|30
+Лёд|35`);
+add("extra",S,`Альтернативное молоко|70/90/100`);
+</script>
+</body>
+</html>
